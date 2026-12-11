@@ -65,6 +65,9 @@ export const RegisterSuccessAfterRefetch: Story = {
       await userEvent.click(canvas.getByRole("button", { name: "관심 연구실" }));
       await waitFor(() => expect(args.onLoad).toHaveBeenCalled());
       await expect(post).toHaveBeenCalledTimes(1);
+      const pendingToggle = canvas.getByRole("button", { name: "관심 연구실 ✓" });
+      await expect(pendingToggle).toHaveAttribute("aria-busy", "true");
+      await expect(pendingToggle).toBeDisabled();
       // 서버 재조회가 끝나기 전에는 성공을 알리지 않는다.
       await expect(canvas.queryByRole("status")).not.toBeInTheDocument();
       resolveRefetch(REGISTERED);

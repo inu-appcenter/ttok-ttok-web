@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import { captureAnalytics } from "@/shared/lib/analytics";
 import { LoginRequiredLink } from "@/shared/lib/auth/login-required";
 import { useBookmarks, type BookmarkActions } from "../model/use-bookmarks";
@@ -26,7 +27,8 @@ function AuthenticatedBookmarkToggle({
   ...props
 }: BookmarkActions & { laboratoryId: number }) {
   const state = useBookmarks(props);
-  const selected = state.bookmarks.some(
+  const [optimisticSelection, setOptimisticSelection] = useState<boolean | null>(null);
+  const selected = optimisticSelection ?? state.bookmarks.some(
     (item) => item.laboratory.laboratoryId === laboratoryId,
   );
   return (
@@ -34,10 +36,12 @@ function AuthenticatedBookmarkToggle({
       <button
         type="button"
         aria-pressed={selected}
+        aria-busy={optimisticSelection !== null}
         disabled={state.pending || !state.loaded || state.needsRefresh}
         onClick={() => {
           captureAnalytics("click_lab_page_bookmark", { lab_id: laboratoryId, action: selected ? "remove" : "add" });
-          void state.toggle(laboratoryId);
+          setOptimisticSelection(!selected);
+          void state.toggle(laboratoryId).finally(() => setOptimisticSelection(null));
         }}
         className={`cursor-pointer whitespace-nowrap rounded-lg border border-border-primary px-3 py-1.5 text-sm text-text-primary disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-border-primary ${selected ? "bg-bg-primary-subtle" : "bg-bg-default"}`}
       >
@@ -49,7 +53,8 @@ function AuthenticatedBookmarkToggle({
           <button
             type="button"
             className="underline"
-            disabled={state.pending}
+            aria-busy={optimisticSelection !== null}
+        disabled={state.pending}
             onClick={() => void state.refresh()}
           >
             다시 불러오기
