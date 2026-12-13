@@ -5,6 +5,9 @@ import type { Bookmark } from "@/entities/bookmark";
 import { useLoginRequiredRedirect } from "@/shared/lib/auth/login-required";
 import { useToast } from "@/shared/ui";
 
+class BookmarksChangedEvent extends CustomEvent<Bookmark[]> {}
+const bookmarkChanges = new EventTarget();
+
 export type BookmarkActions = {
   initialBookmarks?: Bookmark[];
   onToggle?: (laboratoryId: number) => Promise<Bookmark[]>;
@@ -89,14 +92,22 @@ export function useBookmarks({
     function revalidate() {
       if (document.visibilityState === "visible") void refresh();
     }
+    function applyConfirmedBookmarks(event: Event) {
+      if (!(event instanceof BookmarksChangedEvent) || busy.current) return;
+      setBookmarks(event.detail);
+      setLoaded(true);
+      setError("");
+      needsRefreshRef.current = false;
+      setNeedsRefresh(false);
+    }
     window.addEventListener("pageshow", revalidate);
     document.addEventListener("visibilitychange", revalidate);
-    window.addEventListener("ttok:bookmarks-changed", revalidate);
+    bookmarkChanges.addEventListener("change", applyConfirmedBookmarks);
     return () => {
       active = false;
       window.removeEventListener("pageshow", revalidate);
       document.removeEventListener("visibilitychange", revalidate);
-      window.removeEventListener("ttok:bookmarks-changed", revalidate);
+      bookmarkChanges.removeEventListener("change", applyConfirmedBookmarks);
     };
   }, [initialBookmarks, read, refresh]);
   async function toggle(laboratoryId: number) {
@@ -149,7 +160,7 @@ export function useBookmarks({
           : "관심 연구실에서 해제했어요.",
       });
       if (!onToggle) {
-        window.dispatchEvent(new Event("ttok:bookmarks-changed"));
+        bookmarkChanges.dispatchEvent(new BookmarksChangedEvent("change", { detail: items }));
         router.refresh();
       }
     } catch (failure) {
