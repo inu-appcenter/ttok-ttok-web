@@ -15,6 +15,11 @@ export type RecommendationResult = {
   recommendations: Recommendation[];
 };
 
+// AI 선택 실패 시 검색 순위로 반환된 연구실은 모두 추천 사유가 null이다.
+export function isFallbackRecommendation({ recommendations }: RecommendationResult) {
+  return recommendations.length > 0 && recommendations.every((lab) => lab.reasons.length === 0);
+}
+
 export function validInterest(value: unknown): value is string {
   return typeof value === "string" && !!value.trim() && value.length <= 300;
 }
