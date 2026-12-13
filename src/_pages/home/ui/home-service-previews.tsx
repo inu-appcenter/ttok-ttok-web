@@ -8,12 +8,12 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 type PreviewState = { isPlaying: boolean; isReduced: boolean };
 type LoopState = { cycle: number; isInView: boolean; isReduced: boolean };
 
-const LOOP_WAIT = 2;
+const LOOP_WAIT = 8;
 const LOOP_FADE_OUT = 0.4;
 
 const PreviewLoopContext = createContext<LoopState>({ cycle: 0, isInView: false, isReduced: false });
 
-// 세 미리보기는 같은 주기로 재생한다. 가장 늦게 끝나는 모션까지 마치면 2초 기다린 뒤
+// 세 미리보기는 같은 주기로 재생한다. 가장 늦게 끝나는 모션까지 마친 뒤 LOOP_WAIT초 동안 완성 상태를 유지하고
 // 함께 서서히 사라지고 처음부터 다시 재생한다. 화면 밖에서는 멈추고, 다시 들어오면 처음부터 재생한다.
 // 모션 줄이기 설정에서는 반복하지 않고 완성 상태만 보여준다.
 export function ServicePreviewLoop({ children, className }: { children: ReactNode; className: string }) {
