@@ -9,7 +9,7 @@ export type LabCardProps = {
   /** 홈·탐색 목록은 같은 탭에서 이동하고, 다른 흐름을 유지해야 하는 화면만 새 탭으로 연다. */
   opensInNewTab?: boolean;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
-  analytics?: { event: "click_home_lab_list" | "click_search_no_result_suggest"; position: number };
+  analytics?: { event: "click_home_lab_list" | "click_search_no_result_suggest" | "click_my_page_bookmark_lab"; position: number };
 };
 
 const cardClasses = "flex h-full min-h-[131px] min-w-0 flex-col justify-between rounded-[var(--radius-xl)] border border-bg-default bg-bg-default p-3 shadow-[0_2px_4px_var(--color-opacity-black-10)] md:min-h-[140px] md:shadow-[0_4px_8px_var(--color-opacity-black-10)]";

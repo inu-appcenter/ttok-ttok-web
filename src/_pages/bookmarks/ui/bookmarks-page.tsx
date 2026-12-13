@@ -56,8 +56,13 @@ export function BookmarksPage(props: BookmarkActions) {
           </p>
         ) : (
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((item) => (
-              <LabCard key={item.id} lab={item.laboratory} opensInNewTab />
+            {items.map((item, index) => (
+              <LabCard
+                key={item.id}
+                lab={item.laboratory}
+                opensInNewTab
+                analytics={{ event: "click_my_page_bookmark_lab", position: index + 1 }}
+              />
             ))}
           </div>
         )}

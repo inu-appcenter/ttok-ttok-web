@@ -1,5 +1,6 @@
 "use client";
 
+import { AnalyticsView } from "@/shared/lib/analytics/view";
 import { useCallback, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { MemberProfile } from "@/entities/member";
@@ -72,6 +73,7 @@ export function MyPage({
   }, []);
   return (
     <div className="min-h-[calc(100dvh-53px)] bg-bg-default md:min-h-[calc(100dvh-72px)]">
+      <AnalyticsView event="view_my_page" properties={{ user_type: profile.userType ?? null }} />
       <main className="mx-auto w-full max-w-[1264px] px-4 pb-28 pt-[27px] md:px-10 md:pb-20 md:pt-20">
         <div>
           <MemberProfilePanel
