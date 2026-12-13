@@ -30,3 +30,9 @@ test("연락처와 학번 형태의 입력을 제거하고 기존 집계 속성�
   filterAnalyticsInputProperties(properties, true);
   assert.deepEqual(properties, { query: null, field_query: null, interest: null, keyword_count: 2 });
 });
+
+test("보이지 않는 구분자가 포함된 식별자와 오픈채팅 주소도 제거한다", () => {
+  const properties = { query: "２０２０\u200b１２３４５", keywords: ["open.\u200bkakao.com/o/example"] };
+  filterAnalyticsInputProperties(properties, true);
+  assert.deepEqual(properties, { query: null });
+});
