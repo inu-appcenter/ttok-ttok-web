@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { captureAnalytics } from "@/shared/lib/analytics";
 import Image from "next/image";
 import type { MemberResearchProfile } from "@/entities/member";
 import { useLoginRequiredRedirect } from "@/shared/lib/auth/login-required";
@@ -92,6 +93,10 @@ export function CoffeeChatSettings({
           checked={published}
           disabled={pending}
           onChange={(event) => {
+            captureAnalytics("click_my_page_my_lab_coffeechat_visibility", {
+              visible: event.target.checked,
+              contact_type: contacts[0]?.contactType ?? null,
+            });
             if (!event.target.checked) setConfirmRemove(true);
             else void save();
           }}

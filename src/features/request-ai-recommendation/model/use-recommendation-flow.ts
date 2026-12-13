@@ -5,9 +5,10 @@ import {
   requestRecommendations,
   RecommendationApiError,
 } from "./request-recommendations";
-import type {
-  RecommendationRequest,
-  RecommendationResult,
+import {
+  isFallbackRecommendation,
+  type RecommendationRequest,
+  type RecommendationResult,
 } from "./recommendation-contract";
 import type {
   PastTurn,
@@ -120,6 +121,7 @@ export function useRecommendationFlow({
         captureAnalytics("submit_recommend", {
           success: true,
           no_match: data.noMatch,
+          is_fallback: isFallbackRecommendation(data),
           result_count: data.recommendations.length,
           latency_ms: Math.round(performance.now() - startedAt),
         });

@@ -6,7 +6,7 @@ function isShareableInput(value: unknown, maxLength: number): value is string {
   return typeof value === "string" &&
     value.length > 0 &&
     value.length <= maxLength &&
-    !CONTACT_OR_IDENTIFIER.test(value.normalize("NFKC"));
+    !CONTACT_OR_IDENTIFIER.test(value.normalize("NFKC").replace(/\p{Cf}/gu, ""));
 }
 
 export function filterAnalyticsInputProperties(

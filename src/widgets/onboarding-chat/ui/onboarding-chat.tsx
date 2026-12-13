@@ -1,5 +1,7 @@
 "use client";
 
+import { EXTERNAL_LINKS } from "@/shared/config";
+import { AnalyticsAnchor } from "@/shared/lib/analytics/link";
 import { captureAnalytics, setAnalyticsPurpose } from "@/shared/lib/analytics";
 import { useRouter } from "next/navigation";
 
@@ -75,6 +77,21 @@ export function OnboardingChat({
           selectedLaboratoryId,
         }) => (
           <LabSearchCombobox
+            emptyContent={
+              <p className="flex flex-wrap items-center gap-1 px-5 py-3.5 text-sm text-text-subtlest">
+                검색 결과가 없어요
+                <AnalyticsAnchor
+                  event="click_report"
+                  properties={{ location: "onboarding" }}
+                  href={EXTERNAL_LINKS.report}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-sm text-text-subtle underline focus-visible:outline-2 focus-visible:outline-border-primary"
+                >
+                  제보하기
+                </AnalyticsAnchor>
+              </p>
+            }
             onClearSelection={onClearSelection}
             onSearch={searchOnboardingLaboratories}
             onSelect={onSelect}

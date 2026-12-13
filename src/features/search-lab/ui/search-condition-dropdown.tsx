@@ -7,6 +7,7 @@ import Image from "next/image";
 import type { CollegeOption } from "@/entities/lab";
 import { useEffect, useId, useRef, useState } from "react";
 
+import { getDepartmentAnalyticsProperties } from "../model/search-analytics";
 import {
   FIELD_INDEX,
   getFieldIndex,
@@ -150,10 +151,10 @@ export function SearchConditionDropdown({
       const selectedGroup = activeCollege === "전체"
         ? colleges.find((group) => group.departments.some((department) => department.departmentName === nextValue))?.collegeName
         : activeCollege;
-      captureAnalytics(isSearch ? "click_search_dept" : "click_home_search_dept", {
-        college: selectedGroup ?? null,
-        department: nextValue || null,
-      });
+      captureAnalytics(
+        isSearch ? "click_search_dept" : "click_home_search_dept",
+        getDepartmentAnalyticsProperties({ college: selectedGroup, department: nextValue }, colleges),
+      );
     }
     onChange(nextValue, kind === "department" && !nextValue && activeCollege !== "전체" ? activeCollege : "");
     if (kind === "department" && isMobileSheet) return;

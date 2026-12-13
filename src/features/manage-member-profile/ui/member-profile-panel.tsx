@@ -1,6 +1,6 @@
 "use client";
 
-import { resetAnalytics } from "@/shared/lib/analytics";
+import { captureAnalytics, resetAnalytics } from "@/shared/lib/analytics";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -62,6 +62,11 @@ export function MemberProfilePanel({
   async function act(kind: "logout" | "withdraw") {
     if (busy.current) return;
     busy.current = true;
+    if (kind === "logout") {
+      captureAnalytics("click_my_page_logout");
+    } else {
+      captureAnalytics("click_my_page_delete_account_confirm", { user_type: profile.userType ?? null });
+    }
     notifyAuthChange();
     setPending(kind);
     setError("");
@@ -147,7 +152,10 @@ export function MemberProfilePanel({
                   <button
                     className="cursor-pointer text-xs text-text-primary underline md:font-bold"
                     type="button"
-                    onClick={onChangeResearcherStatus}
+                    onClick={() => {
+                      captureAnalytics("click_my_page_change_type", { user_type: profile.userType ?? null });
+                      onChangeResearcherStatus();
+                    }}
                   >
                     변경
                   </button>
@@ -204,7 +212,11 @@ export function MemberProfilePanel({
                   <button
                     type="button"
                     className="cursor-pointer self-center rounded-[var(--radius-lg)] px-2 py-1.5 text-center text-xs font-bold text-bg-primary-hover underline opacity-80 focus-visible:outline-2 focus-visible:outline-border-primary md:mt-4 md:block md:w-full md:rounded-none md:px-0 md:text-text-primary md:opacity-100"
-                    onClick={onEdit ?? (() => setEditingReview(true))}
+                    onClick={() => {
+                      captureAnalytics("click_my_page_my_lab_edit");
+                      if (onEdit) onEdit();
+                      else setEditingReview(true);
+                    }}
                   >
                     정보 수정하기
                   </button>
@@ -238,6 +250,7 @@ export function MemberProfilePanel({
           className="cursor-pointer text-xs text-text-subtlest underline"
           disabled={Boolean(pending)}
           onClick={() => {
+            captureAnalytics("click_my_page_delete_account");
             setError("");
             setDialogOpen(true);
           }}
