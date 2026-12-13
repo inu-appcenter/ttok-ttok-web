@@ -2,9 +2,8 @@ import type { CollegeOption } from "@/entities/lab";
 
 import type { SearchConditions } from "./search-conditions";
 
-export function getSearchAnalyticsProperties(
-  conditions: SearchConditions,
-  categories: readonly string[],
+export function getDepartmentAnalyticsProperties(
+  conditions: Pick<SearchConditions, "college" | "department">,
   colleges: readonly CollegeOption[],
 ) {
   const college = colleges.find(
@@ -17,9 +16,19 @@ export function getSearchAnalyticsProperties(
     );
 
   return {
-    category: categories.includes(conditions.category) ? conditions.category : null,
     college: college?.college ?? null,
     department: department?.department ?? null,
+  };
+}
+
+export function getSearchAnalyticsProperties(
+  conditions: SearchConditions,
+  categories: readonly string[],
+  colleges: readonly CollegeOption[],
+) {
+  return {
+    category: categories.includes(conditions.category) ? conditions.category : null,
+    ...getDepartmentAnalyticsProperties(conditions, colleges),
     query: conditions.query || null,
     has_query: conditions.query.length > 0,
     query_length: conditions.query.length,

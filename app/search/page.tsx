@@ -49,7 +49,11 @@ export default async function Page({
 
   return (
     <>
-      <AnalyticsView event="view_search" properties={{ ...searchProperties, result_count: search.result?.totalElements ?? null }} />
+      <AnalyticsView
+        key={`search:${JSON.stringify(conditions)}`}
+        event="view_search"
+        properties={{ ...searchProperties, result_count: search.result?.totalElements ?? null }}
+      />
       {search.result?.totalElements === 0 && (
         <AnalyticsView
           key={JSON.stringify(conditions)}
