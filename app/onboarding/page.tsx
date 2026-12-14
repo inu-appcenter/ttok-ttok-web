@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { AnalyticsView } from "@/shared/lib/analytics/view";
 import { cookies } from "next/headers";
 import { getLoginReturnPath } from "@/shared/lib/auth/return-path";
@@ -10,6 +11,10 @@ import { ACCESS_TOKEN_COOKIE } from "@/shared/lib/auth/cookies";
 
 import { OnboardingPage } from "@/_pages/onboarding";
 import { getCollegeOptions } from "@/entities/lab/api/get-college-options";
+
+export const metadata: Metadata = {
+  robots: { index: false },
+};
 
 export default async function OnboardingRoute({
   searchParams,
