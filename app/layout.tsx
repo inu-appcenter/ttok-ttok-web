@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "똑똑",
   description: "인천대학교 연구실 정보 서비스",
+  verification: { google: "43hvYexognoA7jTbrGoafYNe8X9mvzyoc8Td5wq1J8o" },
   openGraph: DEFAULT_OPEN_GRAPH,
   twitter: DEFAULT_TWITTER,
 };
