@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import { LoginPage } from "@/_pages/login";
 import { getLoginReturnPath, getLoginNotice } from "@/shared/lib/auth/return-path";
+
+export const metadata: Metadata = {
+  robots: { index: false },
+};
 
 export default async function Page({
   searchParams,

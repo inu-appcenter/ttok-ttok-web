@@ -39,6 +39,9 @@ chromatic-build-*.xml
 chromatic-diagnostics.json
 debug-storybook.log
 
+# Local agent workspace
+/.claude/
+
 # env files (can opt-in for committing if needed)
 .env*
 

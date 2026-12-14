@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { AnalyticsView } from "@/shared/lib/analytics/view";
 import { Suspense } from "react";
 
@@ -7,6 +8,12 @@ import {
   HomeDepartmentSection,
 } from "@/_pages/home";
 import { getHomeLabs, getResearchCategories, getCollegeOptions } from "@/entities/lab/api";
+
+export const metadata: Metadata = {
+  title: "똑똑 | 인천대학교 연구실 찾기",
+  description: "인천대학교 연구실을 학과와 연구 분야별로 찾아보고 교수진, 연구과제, 논문 정보를 확인하세요.",
+  alternates: { canonical: "/" },
+};
 
 export default async function Page() {
   const [labsResult, categoriesResult, collegesResult] = await Promise.all([

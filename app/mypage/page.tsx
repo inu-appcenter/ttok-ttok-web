@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -9,6 +10,10 @@ import { getOnboardingReviewOptions } from "@/features/onboarding/api";
 import { AuthenticatedApiError } from "@/shared/api/authenticated-request";
 import { ACCESS_TOKEN_COOKIE } from "@/shared/lib/auth/cookies";
 import { getAuthSession } from "@/shared/lib/auth/session";
+
+export const metadata: Metadata = {
+  robots: { index: false },
+};
 
 export default async function MyPageRoute() {
   if (!(await getAuthSession()).isAuthenticated) redirect("/login");

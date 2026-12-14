@@ -24,14 +24,17 @@ export async function generateMetadata({
 }: LabPageProps): Promise<Metadata> {
   const { labId } = await params;
   const lab = await getLabById(labId);
-  const title = lab ? `${lab.name} | 똑똑` : "연구실을 찾을 수 없어요 | 똑똑";
+  const title = lab
+    ? `인천대학교 ${lab.name} - ${lab.professorName} 교수 | 똑똑`
+    : "연구실을 찾을 수 없어요 | 똑똑";
   const description = lab
-    ? `${lab.professorName} 교수의 ${lab.name} 연구실 정보`
+    ? `인천대학교 ${lab.department} ${lab.name}의 ${lab.professorName} 교수와 주요 연구 분야, 연구과제, 논문 정보를 확인하세요.`
     : DEFAULT_OPEN_GRAPH.description;
 
   return {
     title,
     description,
+    alternates: lab ? { canonical: `/labs/${lab.labId}` } : undefined,
     openGraph: { ...DEFAULT_OPEN_GRAPH, title, description, url: `/labs/${encodeURIComponent(labId)}` },
     twitter: { ...DEFAULT_TWITTER, title, description },
   };

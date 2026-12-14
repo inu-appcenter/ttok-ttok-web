@@ -11,6 +11,9 @@ import {
 import { getSearchResults } from "@/features/search-lab/api";
 
 export const metadata: Metadata = {
+  title: "인천대학교 연구실 검색 | 똑똑",
+  description: "학과와 연구 분야를 선택하거나 연구실명과 교수명으로 인천대학교 연구실을 검색하세요.",
+  alternates: { canonical: "/search" },
   openGraph: { ...DEFAULT_OPEN_GRAPH, url: "/search" },
 };
 
